@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'" />
+<title>Manage Pages</title>
+<link rel="stylesheet" href="manage-pages.css" />
+</head>
+<body>
+
+<h1 id="heading">Manage Pages</h1>
+<p class="hint">Switching pages reloads the main window.</p>
+
+<form class="card" id="addForm">
+  <div class="row">
+    <label for="newUrl">URL</label>
+    <input type="text" id="newUrl" autocomplete="off" />
+  </div>
+  <div class="row">
+    <label for="newName">Name</label>
+    <input type="text" id="newName" placeholder="optional" autocomplete="off" />
+    <button type="submit" class="primary" id="addBtn">Add Page</button>
+  </div>
+  <div id="error" role="alert"></div>
+</form>
+
+<div class="card">
+  <ul id="pageList"></ul>
+</div>
+
+<template id="rowTemplate">
+  <li class="page-row">
+    <div class="page-info">
+      <div class="page-name"><span class="name"></span><span class="active-badge">Active</span></div>
+      <div class="page-url"></div>
+    </div>
+    <div class="actions">
+      <button type="button" class="ghost switch-btn">Switch</button>
+      <button type="button" class="ghost edit-btn">Edit</button>
+      <button type="button" class="danger delete-btn">Delete</button>
+    </div>
+  </li>
+</template>
+
+<template id="editTemplate">
+  <li class="page-row editing">
+    <form class="edit-form">
+      <div class="row">
+        <label>URL</label>
+        <input type="text" class="edit-url" autocomplete="off" />
+      </div>
+      <div class="row">
+        <label>Name</label>
+        <input type="text" class="edit-name" autocomplete="off" />
+      </div>
+      <div class="edit-actions">
+        <button type="submit" class="primary save-btn">Save</button>
+        <button type="button" class="ghost cancel-btn">Cancel</button>
+      </div>
+    </form>
+  </li>
+</template>
+
+<script src="manage-pages.js"></script>
+</body>
+</html>

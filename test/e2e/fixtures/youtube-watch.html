@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<!--
+  Skeleton of a YouTube watch page (measured on youtube.com, September
+  2026): the element names and nesting the distraction-free-youtube config
+  relies on. In theater mode and narrow windows YouTube moves
+  #player-container (with #movie_player inside) from #player-container-outer
+  into #player-full-bleed-container and hides #player; the tests do the same.
+-->
+<html>
+<head>
+<meta charset="utf-8">
+<title>Me at the zoo - YouTube</title>
+<style>
+  body { margin: 0; font: 14px sans-serif; }
+  ytd-app, ytd-page-manager, ytd-watch-flexy, ytd-player, ytd-watch-metadata, ytd-comments,
+  ytd-popup-container, tp-yt-app-drawer, ytd-mini-guide-renderer { display: block; }
+  #masthead-container { height: 56px; background: #eee; }
+  tp-yt-app-drawer { width: 240px; height: 400px; background: #ddd; }
+  #columns { display: flex; }
+  #primary { flex: 1; }
+  #movie_player { height: 360px; background: #000; color: #fff; }
+  ytd-watch-metadata { height: 120px; }
+  ytd-comments { height: 400px; }
+  #secondary { width: 400px; height: 900px; background: #f5f5f5; }
+  ytd-popup-container { min-height: 1px; }
+  ytd-watch-flexy[theater] #player { display: none; }
+</style>
+</head>
+<body>
+<ytd-app>
+  <div id="masthead-container">YouTube · Search</div>
+  <tp-yt-app-drawer id="guide">Home · Shorts · Subscriptions</tp-yt-app-drawer>
+  <ytd-mini-guide-renderer id="mini-guide">Home</ytd-mini-guide-renderer>
+  <div id="content">
+    <ytd-page-manager id="page-manager">
+      <ytd-watch-flexy>
+        <div id="full-bleed-container"><div id="player-full-bleed-container"></div></div>
+        <div id="columns">
+          <div id="primary">
+            <div id="primary-inner">
+              <div id="player">
+                <div id="player-container-outer">
+                  <div id="player-container-inner">
+                    <div id="player-container">
+                      <ytd-player id="ytd-player"><div id="container"><div id="movie_player">▶ video</div></div></ytd-player>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div id="below">
+                <div><ytd-watch-metadata>Me at the zoo · jawed · Subscribe</ytd-watch-metadata></div>
+                <ytd-comments id="comments">Comments</ytd-comments>
+              </div>
+            </div>
+          </div>
+          <div id="secondary">Up next · recommendations</div>
+        </div>
+      </ytd-watch-flexy>
+    </ytd-page-manager>
+  </div>
+  <ytd-popup-container id="popups"></ytd-popup-container>
+</ytd-app>
+</body>
+</html>

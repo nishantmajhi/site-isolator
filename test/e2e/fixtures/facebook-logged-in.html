@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<!--
+  Skeleton of a Facebook Page as served to a logged-in user (measured on
+  facebook.com/tuocoexam, September 2026). Class names are made up; what is
+  reproduced is what the notices config relies on: ARIA roles, aria-posinset
+  on feed posts, role="article" on comments (not posts), the
+  --header-height variable and how Facebook positions things with it.
+-->
+<html class="__fb-dark-mode">
+<head>
+<meta charset="utf-8">
+<title>TU Office of the Controller of Examinations | Facebook</title>
+<style>
+  :root, .__fb-light-mode:root, .__fb-light-mode { --header-height: 56px; }
+  .__fb-dark-mode:root, .__fb-dark-mode { --header-height: 56px; }
+  body { margin: 0; background: #18191a; color: #e4e6eb; font: 14px sans-serif; }
+  .nav-bar { position: fixed; top: 0; left: 0; right: 0; height: 56px; z-index: 1; background: #242526; }
+  .page { position: relative; top: var(--header-height, 56px); }
+  .header-block { height: 690px; background: #333; }
+  .spacer { position: relative; height: 0; }
+  .tab-bar { position: sticky; top: var(--header-height, 56px); height: 60px; background: #242526; z-index: 2; }
+  .row { display: flex; justify-content: center; gap: 16px; padding: 16px 8px; }
+  .side { width: 490px; position: sticky; top: -98px; align-self: flex-start; height: 900px; background: #242526; }
+  .feed { width: 680px; }
+  .featured { height: 428px; background: #242526; margin-bottom: 16px; }
+  .posts-header { height: 52px; background: #242526; margin-bottom: 16px; }
+  .post { height: 900px; background: #242526; margin-bottom: 16px; }
+  .messenger { position: fixed; right: 16px; bottom: 16px; width: 48px; height: 48px; background: #3a3b3c; }
+</style>
+</head>
+<body>
+<div id="mount">
+  <div role="banner" id="fb-banner"><div class="nav-bar" id="fb-nav">facebook · search · Find friends</div></div>
+  <div class="page">
+    <div role="main" id="fb-main">
+      <div class="header-block" id="fb-header"><div role="list"><div role="listitem">Cover · TU Office of the Controller of Examinations · Follow</div></div></div>
+      <div class="spacer" id="fb-spacer"></div>
+      <div class="tab-bar" id="fb-tabs"><div role="tablist"><a role="tab">All</a> <a role="tab">About</a> <a role="tab">Reels</a> <a role="tab">Photos</a></div></div>
+      <div id="fb-content">
+        <div class="row" id="fb-row">
+          <div class="side" id="fb-side"><div>Personal details · Lives in Kathmandu, Nepal</div></div>
+          <div class="feed" id="fb-feed">
+            <div class="featured" id="fb-featured">Featured</div>
+            <div class="posts-header" id="fb-posts-header">Posts · Filters</div>
+            <div id="fb-posts">
+              <div class="post" aria-posinset="1" id="fb-post-1">
+                <div>Exam Result: Post Graduate Diploma …</div>
+                <div id="fb-post-1-footer">
+                  <div id="fb-reactions-1">297 · 7 · 2</div>
+                  <div id="fb-comments-1"><div>View more comments</div><div><div role="article" id="fb-comment-1">Commenter: B.Ed 4th year??</div></div></div>
+                </div>
+              </div>
+              <div class="post" aria-posinset="2" id="fb-post-2"><div>Notice: Internal and Practical Marks Submission</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="messenger" aria-label="New message" id="fb-messenger" role="button"></div>
+</div>
+</body>
+</html>

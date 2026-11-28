@@ -1,0 +1,62 @@
+{
+  "name": "site-isolator",
+  "version": "1.0.0",
+  "description": "Builds single-site desktop apps (Electron + uBlock Origin) that show only the parts of a website you choose.",
+  "license": "SEE LICENSE IN LICENSE",
+  "private": true,
+  "main": "src/main/index.js",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.js",
+    "start": "electron .",
+    "site": "node scripts/set-site.js",
+    "build": "node scripts/build.js",
+    "test": "npm run test:unit && npm run test:e2e",
+    "test:unit": "node --test \"test/unit/*.test.js\"",
+    "test:e2e": "electron test/e2e/run.js"
+  },
+  "devDependencies": {
+    "electron": "^44.5.0",
+    "electron-builder": "^26.15.3"
+  },
+  "overrides": {
+    "minimatch@>=7 <11.0.1": "^11.0.9",
+    "app-builder-lib": {
+      "@electron/get": "^5.1.0"
+    }
+  },
+  "build": {
+    "files": [
+      "src/**/*",
+      "generated/current-site.js",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "extensions",
+        "to": "extensions",
+        "filter": [
+          "**/*",
+          "!.gitkeep"
+        ]
+      }
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "mac": {
+      "category": "public.app-category.utilities"
+    },
+    "win": {
+      "target": "nsis"
+    },
+    "linux": {
+      "target": "AppImage"
+    }
+  },
+  "allowScripts": {
+    "electron-winstaller@5.4.0": true
+  }
+}

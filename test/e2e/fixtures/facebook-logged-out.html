@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<!--
+  Skeleton of a public Facebook Page as served without an account (measured
+  on facebook.com/Meta, September 2026). Logged out, Facebook marks blocks
+  with data-pagelet names and has no role="tablist" or aria-posinset, so
+  this exercises the notices config's fallback selectors.
+-->
+<html>
+<head>
+<meta charset="utf-8">
+<title>Meta | Facebook</title>
+<style>
+  :root, .__fb-light-mode:root, .__fb-light-mode { --header-height: 56px; }
+  body { margin: 0; background: #f0f2f5; font: 14px sans-serif; }
+  .nav-bar { position: fixed; top: 0; left: 0; right: 0; height: 56px; z-index: 1; background: #fff; }
+  .page { position: relative; top: var(--header-height, 56px); }
+  .header-block { height: 478px; background: #ddd; }
+  .tab-bar { position: sticky; top: var(--header-height, 56px); height: 60px; background: #fff; }
+  .row { display: flex; justify-content: center; gap: 16px; padding: 16px 8px; }
+  .left { width: 360px; }
+  .right { width: 500px; }
+  .unit { height: 800px; background: #fff; margin-bottom: 16px; }
+</style>
+</head>
+<body>
+<div role="banner" id="fb-banner"><div class="nav-bar" id="fb-nav">facebook · Email · Password · Log In</div></div>
+<div class="page">
+  <div role="main" id="fb-main">
+    <div class="header-block" id="fb-header">Meta · 106M followers<div data-pagelet="ProfileActions"></div></div>
+    <div id="fb-spacer"></div>
+    <div class="tab-bar" id="fb-tabs"><div data-pagelet="ProfileTabs">Posts · About · Reels · Photos</div></div>
+    <div id="fb-content">
+      <div class="row">
+        <div class="left" id="fb-side">
+          <div data-pagelet="ProfileTilesFeed_0">Intro</div>
+          <div data-pagelet="ProfileTilesFeed_1">Photos</div>
+          <footer role="contentinfo">Privacy · Terms</footer>
+        </div>
+        <div class="right" id="fb-feed">
+          <div class="unit" data-pagelet="TimelineFeedUnit_0" id="fb-post-1">Post one</div>
+          <div class="unit" data-pagelet="TimelineFeedUnit_1">Post two</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,11 @@
+node_modules/
+dist/
+
+# Written by scripts/set-site.js; the sources live in sites/.
+generated/
+
+# uBlock Origin is downloaded separately (see README, "Ad blocking").
+extensions/ublock-origin/*
+!extensions/ublock-origin/.gitkeep
+
+npm-debug.log*

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<!-- Skeleton of YouTube search results (September 2026): filter chips and a
+     Shorts shelf, as the distraction-free-youtube config sees them. -->
+<html>
+<head>
+<meta charset="utf-8">
+<title>cats - YouTube</title>
+<style>
+  body { margin: 0; font: 14px sans-serif; }
+  ytd-app, ytd-search, yt-chip-cloud-chip-renderer, grid-shelf-view-model, ytd-video-renderer,
+  ytd-mini-guide-entry-renderer { display: block; min-height: 20px; }
+</style>
+</head>
+<body>
+<ytd-app>
+  <ytd-mini-guide-entry-renderer id="mini-home"><a href="/" title="Home">Home</a></ytd-mini-guide-entry-renderer>
+  <ytd-mini-guide-entry-renderer id="mini-shorts"><a href="/shorts/" title="Kurzvideos">Kurzvideos</a></ytd-mini-guide-entry-renderer>
+  <ytd-search>
+    <div id="chips">
+      <yt-chip-cloud-chip-renderer id="chip-all"><div>All</div></yt-chip-cloud-chip-renderer>
+      <yt-chip-cloud-chip-renderer id="chip-shorts"><div>
+        Shorts
+      </div></yt-chip-cloud-chip-renderer>
+      <yt-chip-cloud-chip-renderer id="chip-live"><div>Live</div></yt-chip-cloud-chip-renderer>
+    </div>
+    <ytd-video-renderer id="video-1"><a href="/watch?v=1">A normal video</a></ytd-video-renderer>
+    <grid-shelf-view-model id="shorts-shelf"><a href="/shorts/abc">A short</a></grid-shelf-view-model>
+    <ytd-video-renderer id="video-short"><a href="/shorts/def">A single short</a></ytd-video-renderer>
+  </ytd-search>
+</ytd-app>
+</body>
+</html>
